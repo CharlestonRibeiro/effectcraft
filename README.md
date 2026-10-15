@@ -1,197 +1,186 @@
-<p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
-  </a>
-</p>
-
-
 <h1 align="center">EffectCraft</h1>
 
 <p align="center">
-  <b>Motion graphics and visual effects; an open-source, clean-room reimplementation of Adobe After Effects, rebuilt in pure Rust.</b>
+  <b>Motion graphics e efeitos visuais: uma reimplementação clean-room e de código aberto do Adobe After Effects, refeita em Rust puro.</b>
 </p>
 
 <p align="center">
-  A free, open-source compositor in the spirit of After Effects: compositions, layers,
-  keyframes, 306 effects, layer styles, expressions, 3D cameras and lights, and a render queue, native on macOS,
-  Windows and Linux, and in the browser. Young, moving fast, and already usable.
+  Um compositor gratuito e de código aberto no espírito do After Effects: composições, camadas,
+  quadros-chave, 306 efeitos, estilos de camada, expressões, câmeras e luzes 3D e uma fila de renderização, nativo no macOS,
+  Windows e Linux, e no navegador. Novo, evoluindo rápido e já utilizável.
 </p>
 
 <p align="center">
-  <img alt="Status: young and moving fast" src="https://img.shields.io/badge/status-young%20and%20moving%20fast-e0368f?style=flat-square">
-  <img alt="Written in Rust" src="https://img.shields.io/badge/rust-1.95%2B-b0206c?style=flat-square&logo=rust&logoColor=white">
-  <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-555?style=flat-square">
+  <img alt="Status: novo e evoluindo rápido" src="https://img.shields.io/badge/status-young%20and%20moving%20fast-e0368f?style=flat-square">
+  <img alt="Escrito em Rust" src="https://img.shields.io/badge/rust-1.95%2B-b0206c?style=flat-square&logo=rust&logoColor=white">
+  <img alt="Licença: MIT OU Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-555?style=flat-square">
 </p>
 
-<p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
-</p>
+> [!NOTE]
+> **Cópia privada** de [storytold/effectcraft](https://github.com/storytold/effectcraft), com o README traduzido para o português. O projeto original é mantido pela equipe ArtCraft.
 
 <p align="center">
-  <a href="https://getartcraft.com/apps/effectcraft"><b>EffectCraft on getartcraft.com</b></a> ·
+  <a href="https://getartcraft.com/apps/effectcraft"><b>EffectCraft no getartcraft.com</b></a> ·
   <a href="https://getartcraft.com/">ArtCraft</a> ·
-  <a href="https://getartcraft.com/apps">All Crafting Apps</a>
+  <a href="https://getartcraft.com/apps">Todos os Crafting Apps</a>
 </p>
 
 <br>
 
 <p align="center">
-  <img src="docs/images/effectcraft-hero.png" alt="EffectCraft's main window: the animated demo composition in the Composition panel, the Project panel, a Timeline with text, shape and solid layers, and the Properties panel showing the selected text layer's transform, font and paragraph settings" width="100%">
+  <img src="docs/images/effectcraft-hero.png" alt="Janela principal do EffectCraft: a composição animada de demonstração no painel Composição, o painel Projeto, uma Linha do Tempo com camadas de texto, forma e sólido, e o painel Propriedades mostrando as configurações de transformação, fonte e parágrafo da camada de texto selecionada" width="100%">
 </p>
 
 > [!NOTE]
-> **ArtCraft is a community of artists from all walks of life.** Digital, generative, music,
-> games &mdash; if you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**
+> **A ArtCraft é uma comunidade de artistas de todos os tipos.** Digital, generativa, música,
+> games &mdash; se você cria coisas, você é um de nós. **[Venha dar um oi no Discord](https://discord.gg/artcraft).**
 
 <p align="center">
-  <a href="#what-effectcraft-is">What it is</a> ·
-  <a href="#animate">Animate</a> ·
-  <a href="#effects">Effects</a> ·
+  <a href="#o-que-é-o-effectcraft">O que é</a> ·
+  <a href="#animação">Animação</a> ·
+  <a href="#efeitos">Efeitos</a> ·
   <a href="#3d">3D</a> ·
-  <a href="#export">Export</a> ·
-  <a href="#built-for-agents">Agents</a> ·
-  <a href="#get-started">Get started</a> ·
-  <a href="#where-it-stands">Status</a> ·
-  <a href="#how-its-made">How it's made</a> ·
+  <a href="#exportação">Exportação</a> ·
+  <a href="#feito-para-agentes">Agentes</a> ·
+  <a href="#primeiros-passos">Primeiros passos</a> ·
+  <a href="#onde-estamos">Status</a> ·
+  <a href="#como-é-feito">Como é feito</a> ·
   <a href="#downloads">Downloads</a> ·
-  <a href="#the-crafting-apps">The Crafting Apps</a> ·
-  <a href="#license-and-credits">License</a>
+  <a href="#os-crafting-apps">Os Crafting Apps</a> ·
+  <a href="#licença-e-créditos">Licença</a>
 </p>
 
-## What EffectCraft is
+## O que é o EffectCraft
 
-EffectCraft is for animated titles, motion graphics and compositing work: the kind of thing
-people reach for After Effects to do. You build a composition out of layers (solids, shapes,
-text, footage, other compositions), animate their properties with keyframes, stack effects on
-them and render the result.
+O EffectCraft serve para títulos animados, motion graphics e composição: o tipo de coisa
+para a qual as pessoas usam o After Effects. Você monta uma composição com camadas (sólidos, formas,
+texto, vídeo, outras composições), anima as propriedades com quadros-chave, empilha efeitos
+nelas e renderiza o resultado.
 
-The aim is to feel familiar to anyone who has used After Effects, with the same panels (Project,
-Composition, Timeline, Effect Controls, Effects & Presets) and the same keyframe behaviour, and
-then to go further in a few places where it matters to us:
+O objetivo é ser familiar para quem já usou o After Effects, com os mesmos painéis (Projeto,
+Composição, Linha do Tempo, Controles de Efeito, Efeitos e Predefinições) e o mesmo comportamento de quadros-chave, e
+ir além em alguns pontos que importam para nós:
 
-- **Lottie import and export built in**, so animations can go straight to the web and apps
-  without a plugin.
-- **A project file you can read.** Projects are versioned JSON (`.ecproj`), so they diff cleanly
-  in version control.
-- **Everything is scriptable.** Every menu item, timeline drag and property edit goes through one
-  command registry, so the same actions are reachable from a command line, a JSON control
-  channel and an MCP server for agents.
-- **No FFmpeg.** Video and audio decoding and encoding are pure Rust: FilmCraft's codecs and
-  EffectCraft's own VP9, AV1, HEVC and Opus encoders.
+- **Importação e exportação de Lottie embutidas**, para que as animações vão direto para a web e para apps
+  sem plug-in.
+- **Um arquivo de projeto que você consegue ler.** Os projetos são JSON versionado (`.ecproj`), então as diferenças ficam limpas
+  no controle de versão.
+- **Tudo é programável.** Todo item de menu, arraste na linha do tempo e edição de propriedade passa por um único
+  registro de comandos, então as mesmas ações podem ser feitas pela linha de comando, por um canal de controle
+  JSON e por um servidor MCP para agentes.
+- **Sem FFmpeg.** A decodificação e a codificação de vídeo e áudio são em Rust puro: os codecs do FilmCraft e
+  os codificadores próprios do EffectCraft para VP9, AV1, HEVC e Opus.
 
-## Animate
+## Animação
 
-The panels, menus and shortcuts follow After Effects, so your muscle memory carries over:
-Project, Composition, Timeline, Effect Controls, Properties, Effects & Presets, Character,
-Paragraph, Align, Info, Preview, Audio and the Render Queue, docked the way you expect. Drag
-footage, comps and effects between them: onto the comp viewer, where they land under the pointer,
-or into the Timeline, between layers and at the time you point to.
+Os painéis, menus e atalhos seguem o After Effects, então sua memória muscular continua valendo:
+Projeto, Composição, Linha do Tempo, Controles de Efeito, Propriedades, Efeitos e Predefinições, Caractere,
+Parágrafo, Alinhar, Informações, Visualização, Áudio e a Fila de Renderização, encaixados como você espera. Arraste
+vídeos, composições e efeitos entre eles: para o visualizador da composição, onde caem sob o ponteiro,
+ou para a Linha do Tempo, entre camadas e no tempo que você apontar.
 
-- **Layers of every kind:** solids, shapes, text, footage, nested compositions, nulls,
-  adjustment layers, cameras and lights; parenting, track mattes, all 38 blend modes, motion blur.
-- **Keyframes that behave the same:** linear, Bezier, hold, auto and continuous Bezier, roving
-  keys, Easy Ease (F9), Keyframe Velocity and Interpolation dialogs, copy and paste at the current
-  time, and a **Graph Editor** with value and speed graphs and draggable handles.
-- **Time:** time remapping, time stretch, time-reverse, freeze frame, work area, markers, exact
-  frame-accurate timing at every frame rate including 29.97 drop-frame.
-- **Shapes and masks:** shape layers with trim paths, repeaters, round corners, offset, zig zag,
-  twist, wiggle, merge paths and gradient strokes; masks drawn with the pen tool, with modes,
-  feather, expansion and vertex editing in the viewer.
-- **Text:** point and paragraph text with real shaping in any font installed on your machine, the
-  Character and Paragraph panels, and text animators with range selectors.
-- **Expressions:** JavaScript with the After Effects object model (`wiggle`, `loopOut`,
-  `thisComp.layer("…")`, vector maths on arrays), an inline editor and the pick-whip.
-- **Timeline like you know it:** twirl layers open to Transform, masks, effects and the rest; drag
-  rows to reorder layers; rename with Enter or a double-click; the property shortcuts (A, P, S,
-  R, T, M, F, E, L, U and their double presses AA, PP, SS, RR, TT, MM, FF, EE, LL, UU), Shift to
-  add properties, Alt+Shift+A/P/S/R/T to key the current time, Ctrl+` to twirl selected layers.
-- **Puppet tools:** Position, Advanced, Bend, Starch and Overlap pins on a mesh built from the
-  layer, real-time pin recording, rotate/scale handles, pins driven by (or carrying) nulls for
-  rigging, and follow-through for hair and cloth.
+- **Camadas de todo tipo:** sólidos, formas, texto, vídeo, composições aninhadas, nulos,
+  camadas de ajuste, câmeras e luzes; parentesco, foscos de faixa, os 38 modos de mesclagem, desfoque de movimento.
+- **Quadros-chave que se comportam igual:** linear, Bézier, retenção, Bézier automático e contínuo, quadros-chave
+  itinerantes, Easy Ease (F9), caixas Velocidade do Quadro-chave e Interpolação, copiar e colar no tempo
+  atual, e um **Editor de Gráficos** com gráficos de valor e velocidade e alças arrastáveis.
+- **Tempo:** remapeamento de tempo, alongamento de tempo, inverter tempo, congelar quadro, área de trabalho, marcadores, tempo
+  exato ao quadro em qualquer taxa de quadros, incluindo 29,97 drop-frame.
+- **Formas e máscaras:** camadas de forma com aparar demarcadores, repetidores, cantos arredondados, deslocamento, zigue-zague,
+  torcer, oscilar, mesclar demarcadores e traçados em gradiente; máscaras desenhadas com a caneta, com modos,
+  difusão, expansão e edição de vértices no visualizador.
+- **Texto:** texto de ponto e de parágrafo com shaping de verdade em qualquer fonte instalada na sua máquina, os
+  painéis Caractere e Parágrafo e animadores de texto com seletores de intervalo.
+- **Expressões:** JavaScript com o modelo de objetos do After Effects (`wiggle`, `loopOut`,
+  `thisComp.layer("…")`, matemática vetorial em arrays), um editor embutido e o pick-whip.
+- **A linha do tempo que você conhece:** expanda as camadas para Transformar, máscaras, efeitos e o resto; arraste
+  linhas para reordenar camadas; renomeie com Enter ou clique duplo; os atalhos de propriedade (A, P, S,
+  R, T, M, F, E, L, U e seus duplos AA, PP, SS, RR, TT, MM, FF, EE, LL, UU), Shift para
+  adicionar propriedades, Alt+Shift+A/P/S/R/T para criar quadro-chave no tempo atual, Ctrl+` para expandir as camadas selecionadas.
+- **Ferramentas de Marionete:** pinos de Posição, Avançado, Dobra, Rigidez e Sobreposição em uma malha gerada a partir da
+  camada, gravação de pinos em tempo real, alças de girar/escalar, pinos controlados por (ou que carregam) nulos para
+  rigging, e follow-through para cabelo e tecido.
 
 <p align="center">
-  <img src="docs/images/effectcraft-graph-editor.png" alt="The Graph Editor showing an eased value curve for a text animator's Range Start, with the graph editor's button bar for hold, linear, auto Bezier and Easy Ease" width="100%">
+  <img src="docs/images/effectcraft-graph-editor.png" alt="O Editor de Gráficos mostrando uma curva de valor suavizada para o Início do Intervalo de um animador de texto, com a barra de botões do editor para retenção, linear, Bézier automático e Easy Ease" width="100%">
 </p>
 
-## Effects
+## Efeitos
 
-306 effects (every one of After Effects' 298, and more) across its categories, each with its parameter names, order and
-defaults: blur and sharpen, channel, color correction (Curves, Levels, Hue/Saturation, Lumetri
-Color…), distort (Warp, Bulge, Turbulent Displace, CC Power Pin…), generate (Fractal Noise,
-Gradient Ramp, Stroke, Write-on, Audio Spectrum…), keying, matte, noise and grain, perspective,
-**simulation** (CC Particle World, CC Rainfall, Shatter, Card Dance, Caustics, Wave World…),
-stylize (Glow, CC Glass…), **time** (Echo, Posterize Time, Timewarp, Time Displacement…),
-**audio** (Reverb, Parametric EQ, Delay, Stereo Mixer…), text, transitions, utility and expression
-controls. All nine **Layer Styles** (Drop Shadow, Inner/Outer Glow, Bevel and Emboss, Satin,
-overlays, Stroke) with Global Light. Preview plays audio in sync, with meters and waveforms.
+306 efeitos (todos os 298 do After Effects, e mais) em todas as categorias, cada um com os nomes, a ordem e os
+padrões dos parâmetros: desfoque e nitidez, canal, correção de cor (Curvas, Níveis, Matiz/Saturação, Cor
+Lumetri…), distorção (Deformar, Protuberância, Deslocamento Turbulento, CC Power Pin…), gerar (Ruído Fractal,
+Rampa de Gradiente, Traçado, Escrever, Espectro de Áudio…), chaveamento, fosco, ruído e granulação, perspectiva,
+**simulação** (CC Particle World, CC Rainfall, Estilhaçar, Dança de Cartões, Cáusticas, Mundo de Ondas…),
+estilizar (Brilho, CC Glass…), **tempo** (Eco, Posterizar Tempo, Timewarp, Deslocamento de Tempo…),
+**áudio** (Reverb, EQ Paramétrico, Delay, Mixer Estéreo…), texto, transições, utilitários e controles de
+expressão. Os nove **Estilos de Camada** (Sombra Projetada, Brilho Interno/Externo, Chanfro e Entalhe, Cetim,
+sobreposições, Traçado) com Luz Global. A visualização toca o áudio em sincronia, com medidores e formas de onda.
 
 <p align="center">
-  <img src="docs/images/effectcraft-effects.png" alt="A CC Particle World burst with Glow, and the Effect Controls panel listing the particle system's parameters" width="100%">
+  <img src="docs/images/effectcraft-effects.png" alt="Uma explosão do CC Particle World com Brilho e o painel Controles de Efeito listando os parâmetros do sistema de partículas" width="100%">
 </p>
 
 ## 3D
 
-Classic 3D the way After Effects does it: 3D layers with orientation and material options,
-one- and two-node **cameras** with depth of field, **lights** (parallel, spot, point, ambient)
-with soft ray-traced shadows, layers that intersect correctly, orbit, pan and dolly camera
-tools, and Front, Top, Left and Custom views.
+O 3D clássico do jeito do After Effects: camadas 3D com orientação e opções de material,
+**câmeras** de um e dois nós com profundidade de campo, **luzes** (paralela, spot, pontual, ambiente)
+com sombras suaves por ray tracing, camadas que se cruzam corretamente, ferramentas de câmera de órbita, pan e dolly,
+e as visualizações Frente, Topo, Esquerda e Personalizada.
 
 <p align="center">
-  <img src="docs/images/effectcraft-3d.png" alt="The 3D Showcase demo in Custom View 1: intersecting cards lit by a spot light with soft shadows on a gridded floor, with the camera frustum and light drawn as wireframes" width="100%">
+  <img src="docs/images/effectcraft-3d.png" alt="A demonstração 3D Showcase na Visualização Personalizada 1: cartões que se cruzam iluminados por uma luz spot com sombras suaves sobre um piso quadriculado, com o frustum da câmera e a luz desenhados em wireframe" width="100%">
 </p>
 
-## Export
+## Exportação
 
-A Render Queue like After Effects', with Render Settings and Output Modules: **H.264** MP4 and
-**ProRes** MOV (Proxy to 4444 XQ with alpha) with audio, **HEVC** (Main / Main 10) and **AV1**
-MP4, **WebM** (VP9 with inter frames and alpha, or AV1; Opus audio), PNG, JPEG, TIFF and 32-bit EXR sequences, animated GIF and WAV/AIFF. Field
-rendering with 3:2 pulldown, effect/solo/guide/depth overrides, crop, region of interest and
-resize, Render Settings and Output Module templates with defaults, post-render actions, storage
-overflow and render logs. The same queue runs from the command line. Every encoder is pure
-Rust (FilmCraft's H.264, ProRes and AAC; EffectCraft's own VP9, AV1, HEVC and Opus); there is no
-FFmpeg inside.
+Uma Fila de Renderização como a do After Effects, com Configurações de Renderização e Módulos de Saída: MP4 **H.264** e
+MOV **ProRes** (de Proxy a 4444 XQ com alfa) com áudio, MP4 **HEVC** (Main / Main 10) e **AV1**,
+**WebM** (VP9 com quadros inter e alfa, ou AV1; áudio Opus), sequências PNG, JPEG, TIFF e EXR de 32 bits, GIF animado e WAV/AIFF. Renderização
+de campos com pulldown 3:2, substituições de efeito/solo/guia/profundidade, corte, região de interesse e
+redimensionamento, modelos de Configurações de Renderização e Módulo de Saída com padrões, ações pós-renderização, transbordo de
+armazenamento e logs de renderização. A mesma fila roda pela linha de comando. Todos os codificadores são em Rust
+puro (H.264, ProRes e AAC do FilmCraft; VP9, AV1, HEVC e Opus do próprio EffectCraft); não há
+FFmpeg por dentro.
 
-**Lottie** goes both ways: File ▸ Export ▸ Lottie JSON… writes a composition (precomps, shape,
-solid, image, text and null layers, eased and spatial keyframes, masks, track mattes, blend
-modes, time remapping, optionally expressions) as `.json` or `.lottie`, and lists anything Lottie
-cannot express; File ▸ Import ▸ Lottie… opens one as a new composition.
+O **Lottie** funciona nos dois sentidos: Arquivo ▸ Exportar ▸ Lottie JSON… grava uma composição (pré-composições, camadas de forma,
+sólido, imagem, texto e nulo, quadros-chave suavizados e espaciais, máscaras, foscos de faixa, modos de
+mesclagem, remapeamento de tempo e, opcionalmente, expressões) como `.json` ou `.lottie`, e lista o que o Lottie
+não consegue expressar; Arquivo ▸ Importar ▸ Lottie… abre um como nova composição.
 
 <p align="center">
-  <img src="docs/images/effectcraft-render-queue.png" alt="The Render Queue panel with two compositions queued" width="100%">
+  <img src="docs/images/effectcraft-render-queue.png" alt="O painel Fila de Renderização com duas composições na fila" width="100%">
 </p>
 
-## Built for agents
+## Feito para agentes
 
-Everything you can do from a menu is a command with an id, and agents can reach every one of
-them:
+Tudo o que você faz por um menu é um comando com id, e os agentes alcançam todos
+eles:
 
-- **MCP server:** `effectcraft-cli mcp` speaks the Model Context Protocol over stdio, headless
-  or bridged to the running app (`--bridge 9877`). Tools cover commands, the project and property
-  tree, keyframes and rendered frames. This repository ships a ready [`.mcp.json`](.mcp.json).
-- **Command line:** one-shot calls with JSON output, for example
+- **Servidor MCP:** `effectcraft-cli mcp` fala o Model Context Protocol via stdio, sem interface
+  ou ligado ao app em execução (`--bridge 9877`). As ferramentas cobrem comandos, a árvore de projeto e
+  propriedades, quadros-chave e quadros renderizados. Este repositório já vem com um [`.mcp.json`](.mcp.json) pronto.
+- **Linha de comando:** chamadas únicas com saída JSON, por exemplo
   `effectcraft-cli set Main '#1' transform/position '[100,360]' --time 0 main.ecproj --save`
-  or `effectcraft-cli render --comp Main --out main.mp4`, or
+  ou `effectcraft-cli render --comp Main --out main.mp4`, ou
   `effectcraft-cli exec file.exportLottie '{"comp":"Main","path":"main.json"}' main.ecproj`.
-- **Control channel:** `effectcraft --control 9877` accepts JSON lines to run commands, inspect
-  and click any widget by its automation id, and take screenshots.
+- **Canal de controle:** `effectcraft --control 9877` aceita linhas JSON para executar comandos, inspecionar
+  e clicar em qualquer widget pelo id de automação e tirar capturas de tela.
 
-See [docs/agents.md](docs/agents.md) and [docs/control-protocol.md](docs/control-protocol.md).
+Veja [docs/agents.md](docs/agents.md) e [docs/control-protocol.md](docs/control-protocol.md).
 
-## Get started
+## Primeiros passos
 
-Installers for each version are on the [Releases](https://github.com/storytold/effectcraft/releases)
-page: a universal macOS app; Windows MSIs and portable zips for x64, x86 and ARM64; Linux
-AppImage, Flatpak, deb, rpm and tar.gz for x86_64 and aarch64, plus a riscv64 tar.gz; a FreeBSD x86_64 tarball; and the
-web build. [Downloads](#downloads) lists every file. The Windows ARM64 build runs natively on
-Windows on ARM, without x64 emulation. CI installs that MSI on Windows 11 ARM64 hardware, checks
-both programs are ARM64 and runs the command-line tool there, but it doesn't open the app's window
-or run the test suite natively on ARM64 yet, so please report anything that behaves differently.
+Os instaladores de cada versão estão na página de [Releases](https://github.com/storytold/effectcraft/releases):
+um app universal para macOS; MSIs e zips portáteis para Windows x64, x86 e ARM64; AppImage, Flatpak,
+deb, rpm e tar.gz para Linux x86_64 e aarch64, além de um tar.gz riscv64; um tarball FreeBSD x86_64; e a
+build web. [Downloads](#downloads) lista todos os arquivos. A build Windows ARM64 roda nativamente no
+Windows em ARM, sem emulação x64. A CI instala esse MSI em hardware Windows 11 ARM64, verifica
+se os dois programas são ARM64 e roda a ferramenta de linha de comando lá, mas ainda não abre a janela do app
+nem roda a suíte de testes nativamente em ARM64, então relate qualquer comportamento diferente.
 
-On Gentoo, the community [::snakebyte overlay](https://github.com/switch87/snakebyte-overlay) packages
-the Linux release as `media-video/effectcraft-bin` (not maintained by the EffectCraft team):
+No Gentoo, o [overlay ::snakebyte](https://github.com/switch87/snakebyte-overlay) da comunidade empacota
+a release Linux como `media-video/effectcraft-bin` (não é mantido pela equipe do EffectCraft):
 
 ```sh
 eselect repository add snakebyte git https://github.com/switch87/snakebyte-overlay.git
@@ -200,181 +189,180 @@ echo 'media-video/effectcraft-bin ~amd64' >> /etc/portage/package.accept_keyword
 emerge --ask media-video/effectcraft-bin
 ```
 
-To build it yourself you need [Rust](https://rustup.rs/) 1.95 or newer.
+Para compilar você mesmo, é preciso [Rust](https://rustup.rs/) 1.95 ou mais recente.
 
 ```sh
 git clone https://github.com/storytold/effectcraft
 cd effectcraft
-cargo run --release -p effectcraft          # the app (add `-- --demo` to open the demo project)
-cargo run --release -p effectcraft-cli -- render --out intro.mp4    # render the demo headless
-cargo xtask web --serve 8765                # the browser build on http://127.0.0.1:8765/ (docs/web.md)
+cargo run --release -p effectcraft          # o app (adicione `-- --demo` para abrir o projeto de demonstração)
+cargo run --release -p effectcraft-cli -- render --out intro.mp4    # renderiza a demonstração sem interface
+cargo xtask web --serve 8765                # a build de navegador em http://127.0.0.1:8765/ (docs/web.md)
 ```
 
-New to it? [docs/footage.md](docs/footage.md) covers importing footage and image sequences and
-Interpret Footage.
+Começando agora? [docs/footage.md](docs/footage.md) explica como importar vídeos e sequências de imagens e
+como usar Interpretar Gravação.
 
-To work on it: `cargo test --workspace`, and `cargo xtask ci` before every commit (format, lints,
-tests, layering, asset attribution and the WebAssembly build). See [CONTRIBUTING.md](CONTRIBUTING.md),
-[docs/architecture.md](docs/architecture.md) and [docs/testing.md](docs/testing.md).
+Para trabalhar no código: `cargo test --workspace`, e `cargo xtask ci` antes de todo commit (formatação, lints,
+testes, camadas, atribuição de recursos e a build WebAssembly). Veja [CONTRIBUTING.md](CONTRIBUTING.md),
+[docs/architecture.md](docs/architecture.md) e [docs/testing.md](docs/testing.md).
 
-## Where it stands
+## Onde estamos
 
-EffectCraft is young: its first commit was on 1 October 2026. Nearly every After Effects feature
-exists, including all of its effects, but existing is not the same as behaving exactly like After
-Effects, and we haven't measured that yet. Today it's a good place to try things and to tell us
-what breaks. It isn't yet a replacement for After Effects on client work. In particular:
+O EffectCraft é novo: o primeiro commit foi em 1º de outubro de 2026. Quase todos os recursos do After Effects
+existem, incluindo todos os efeitos, mas existir não é o mesmo que se comportar exatamente como o After
+Effects, e ainda não medimos isso. Hoje ele é um bom lugar para experimentar e para nos contar
+o que quebra. Ainda não substitui o After Effects em trabalhos para clientes. Em particular:
 
-- **After Effects projects can't be opened.** Projects are saved as `.ecproj`, readable versioned
-  JSON, but EffectCraft can't open `.aep` / `.aepx` files, and After Effects plug-ins don't run.
-- **Behaviour still differs from After Effects in places.** Nothing yet compares our renders with
-  After Effects automatically, so please report differences.
-- **macOS is the most tested platform.** Linux and Windows users have hit basic interaction
-  bugs, which we're fixing first.
-- **The trained models are new.** Roto Brush can use MobileSAM (an optional 40 MB download in
-  Settings ▸ Roto Brush) and face tracking can use Google's MediaPipe Face Landmarker (an optional
-  3.8 MB download in Settings ▸ Face Tracking). Neither is compared with After Effects yet.
+- **Projetos do After Effects não abrem.** Os projetos são salvos como `.ecproj`, JSON versionado e legível,
+  mas o EffectCraft não abre arquivos `.aep` / `.aepx`, e plug-ins do After Effects não rodam.
+- **O comportamento ainda difere do After Effects em alguns pontos.** Nada compara automaticamente nossas renderizações com
+  as do After Effects ainda, então relate as diferenças.
+- **O macOS é a plataforma mais testada.** Usuários de Linux e Windows encontraram bugs básicos de
+  interação, que estamos corrigindo primeiro.
+- **Os modelos treinados são novos.** O Pincel de Rotoscopia pode usar o MobileSAM (um download opcional de 40 MB em
+  Configurações ▸ Pincel de Rotoscopia) e o rastreamento de rosto pode usar o MediaPipe Face Landmarker do Google (um download opcional
+  de 3,8 MB em Configurações ▸ Rastreamento de Rosto). Nenhum dos dois foi comparado com o After Effects ainda.
 
-EffectCraft is in **alpha**: about 91% of After Effects' features exist, and we estimate it is
-about 45% of the way to replacing After Effects for professional work. The [ROADMAP](ROADMAP.md)
-has the plan, [docs/target-app-parity.md](docs/target-app-parity.md) the measurement and
-[docs/gaps.md](docs/gaps.md) every known shortfall. The web build ([docs/web.md](docs/web.md)) runs the full app in the browser.
-[Bug reports](https://github.com/storytold/effectcraft/issues) are the most useful thing you can
-send us right now.
+O EffectCraft está em **alpha**: cerca de 91% dos recursos do After Effects existem, e estimamos que ele esteja
+a cerca de 45% do caminho para substituir o After Effects em trabalho profissional. O [ROADMAP](ROADMAP.md)
+tem o plano, [docs/target-app-parity.md](docs/target-app-parity.md), a medição, e
+[docs/gaps.md](docs/gaps.md), todas as deficiências conhecidas. A build web ([docs/web.md](docs/web.md)) roda o app completo no navegador.
+[Relatos de bugs](https://github.com/storytold/effectcraft/issues) são a coisa mais útil que você pode
+nos enviar agora.
 
-## How it's made
+## Como é feito
 
-- **Engine first.** A stack of small crates with strict layering. The interface (egui) sits on
-  top and nothing underneath depends on it.
-- **Clean room.** We work from After Effects' public documentation and how it behaves, never
-  from Adobe's files, icons, presets or code. No code is copied from GPL projects. The full rules
-  are in [AGENTS.md](AGENTS.md).
-- **Private by default.** No telemetry, and no network access unless you ask for it.
-- **One family.** EffectCraft shares its time model and text engine design with FilmCraft, and
-  gets its video and audio codecs from it.
+- **Motor em primeiro lugar.** Uma pilha de crates pequenos com separação estrita em camadas. A interface (egui) fica
+  no topo, e nada abaixo depende dela.
+- **Clean room.** Trabalhamos a partir da documentação pública do After Effects e de como ele se comporta, nunca
+  a partir de arquivos, ícones, predefinições ou código da Adobe. Nenhum código é copiado de projetos GPL. As regras completas
+  estão em [AGENTS.md](AGENTS.md).
+- **Privado por padrão.** Sem telemetria e sem acesso à rede, a menos que você peça.
+- **Uma família.** O EffectCraft compartilha o modelo de tempo e o design do motor de texto com o FilmCraft, e
+  recebe dele os codecs de vídeo e áudio.
 
 ## Downloads
 
-**New to EffectCraft?** Download it from the [EffectCraft page on getartcraft.com](https://getartcraft.com/apps/effectcraft). That's the easiest way to install it.
+**Novo no EffectCraft?** Baixe pela [página do EffectCraft no getartcraft.com](https://getartcraft.com/apps/effectcraft). É o jeito mais fácil de instalar.
 
-**Want a specific build or format?** On GitHub, the [latest release](https://github.com/storytold/effectcraft/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/effectcraft/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
+**Quer uma build ou formato específico?** No GitHub, a [release mais recente](https://github.com/storytold/effectcraft/releases/latest) tem todas as builds listadas abaixo, e [todas as releases](https://github.com/storytold/effectcraft/releases) tem as versões anteriores e suas notas. `<ver>` nos nomes dos arquivos é o número da versão, e `SHA256SUMS.txt` lista um checksum para cada arquivo.
 
 ### Windows
 
-| Build | Installer | Portable |
+| Build | Instalador | Portátil |
 |---|---|---|
-| x64 (64-bit Intel/AMD) | `effectcraft-<ver>-windows-x64.msi` | `effectcraft-<ver>-windows-x64-portable.zip` |
-| arm64 (Snapdragon and other ARM PCs) | `effectcraft-<ver>-windows-arm64.msi` | `effectcraft-<ver>-windows-arm64-portable.zip` |
-| x86 (32-bit) | `effectcraft-<ver>-windows-x86.msi` | `effectcraft-<ver>-windows-x86-portable.zip` |
+| x64 (Intel/AMD 64 bits) | `effectcraft-<ver>-windows-x64.msi` | `effectcraft-<ver>-windows-x64-portable.zip` |
+| arm64 (Snapdragon e outros PCs ARM) | `effectcraft-<ver>-windows-arm64.msi` | `effectcraft-<ver>-windows-arm64-portable.zip` |
+| x86 (32 bits) | `effectcraft-<ver>-windows-x86.msi` | `effectcraft-<ver>-windows-x86-portable.zip` |
 
-Installers and executables are code-signed. The installer asks where to install EffectCraft
-(Program Files by default), and later versions install into the same folder. To install silently
-into a folder of your choice: `msiexec /i effectcraft-<ver>-windows-x64.msi /qn INSTALLFOLDER="D:\Apps\EffectCraft"`.
+Instaladores e executáveis têm assinatura de código. O instalador pergunta onde instalar o EffectCraft
+(Arquivos de Programas por padrão), e as versões seguintes instalam na mesma pasta. Para instalar sem interação
+em uma pasta à sua escolha: `msiexec /i effectcraft-<ver>-windows-x64.msi /qn INSTALLFOLDER="D:\Apps\EffectCraft"`.
 
 ### macOS
 
-| Build | File | Notes |
+| Build | Arquivo | Observações |
 |---|---|---|
-| App, universal (Apple silicon + Intel) | `effectcraft-<ver>-macos-universal.dmg` | Signed and notarized |
-| Command-line tool, universal | `effectcraft-cli-<ver>-macos-universal.zip` | Signed and notarized |
+| App, universal (Apple silicon + Intel) | `effectcraft-<ver>-macos-universal.dmg` | Assinado e notarizado |
+| Ferramenta de linha de comando, universal | `effectcraft-cli-<ver>-macos-universal.zip` | Assinada e notarizada |
 
 ### Linux
 
-| Format | x86_64 | aarch64 (ARM64) | Notes |
+| Formato | x86_64 | aarch64 (ARM64) | Observações |
 |---|---|---|---|
-| AppImage | `effectcraft-<ver>-linux-x86_64.AppImage` | `effectcraft-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
-| Flatpak | `effectcraft-<ver>-linux-x86_64.flatpak` | `effectcraft-<ver>-linux-aarch64.flatpak` | Sandboxed; `flatpak install --user <file>` |
+| AppImage | `effectcraft-<ver>-linux-x86_64.AppImage` | `effectcraft-<ver>-linux-aarch64.AppImage` | Roda em qualquer lugar; atualiza-se com o [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (arquivos `.zsync`) |
+| Flatpak | `effectcraft-<ver>-linux-x86_64.flatpak` | `effectcraft-<ver>-linux-aarch64.flatpak` | Em sandbox; `flatpak install --user <arquivo>` |
 | Debian/Ubuntu | `effectcraft-<ver>-linux-x86_64.deb` | `effectcraft-<ver>-linux-aarch64.deb` | |
 | Fedora/RHEL/openSUSE | `effectcraft-<ver>-linux-x86_64.rpm` | `effectcraft-<ver>-linux-aarch64.rpm` | |
-| Tarball | `effectcraft-<ver>-linux-x86_64.tar.gz` | `effectcraft-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
+| Tarball | `effectcraft-<ver>-linux-x86_64.tar.gz` | `effectcraft-<ver>-linux-aarch64.tar.gz` | Descompacte onde quiser |
 
-RISC-V 64-bit: `effectcraft-<ver>-linux-riscv64.tar.gz` (tarball only; needs glibc 2.39+, e.g. Ubuntu 24.04+ or Debian 13+).
+RISC-V 64 bits: `effectcraft-<ver>-linux-riscv64.tar.gz` (só tarball; precisa de glibc 2.39+, por exemplo Ubuntu 24.04+ ou Debian 13+).
 
-**File drag-and-drop on Linux:** The current eframe/winit 0.30 native Wayland backend does not
-deliver file-hover or file-drop events. On Hyprland and other native Wayland sessions, use
-**File ▸ Import ▸ File…** (which accepts multiple files), or start EffectCraft via XWayland if
-XWayland is installed and `DISPLAY` is set:
+**Arrastar e soltar arquivos no Linux:** o backend Wayland nativo atual do eframe/winit 0.30 não
+entrega eventos de passar ou soltar arquivos. No Hyprland e em outras sessões Wayland nativas, use
+**Arquivo ▸ Importar ▸ Arquivo…** (que aceita vários arquivos), ou inicie o EffectCraft pelo XWayland se
+o XWayland estiver instalado e `DISPLAY` estiver definido:
 
 ```sh
 env -u WAYLAND_DISPLAY effectcraft
 ```
 
-When the backend delivers events (X11/XWayland, Windows and macOS), dropping media anywhere
-in the window imports it, and a drop-target hint appears while hovering. On native Wayland the
-app cannot detect an attempt that generates no event; it shows a startup notice with the
-File ▸ Import fallback instead.
+Quando o backend entrega os eventos (X11/XWayland, Windows e macOS), soltar mídia em qualquer lugar
+da janela a importa, e uma indicação de destino aparece ao passar por cima. No Wayland nativo o
+app não consegue detectar uma tentativa que não gera evento; em vez disso, ele mostra um aviso na inicialização com a
+alternativa Arquivo ▸ Importar.
 
 ### FreeBSD
 
-| Build | File |
+| Build | Arquivo |
 |---|---|
 | x86_64 | `effectcraft-<ver>-freebsd-x86_64.tar.gz` |
 
 ### Web (WebAssembly)
 
-| Build | File | Notes |
+| Build | Arquivo | Observações |
 |---|---|---|
-| Static site | `effectcraft-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
+| Site estático | `effectcraft-web-<ver>.zip` | Roda em um navegador moderno; hospede em qualquer servidor estático |
 
-## The Crafting Apps
+## Os Crafting Apps
 
-EffectCraft is one of the **Crafting Apps**: free, open-source creative tools from the
-[ArtCraft](https://getartcraft.com/) team, each written from scratch in Rust and each able to
-stand on its own.
+O EffectCraft é um dos **Crafting Apps**: ferramentas criativas gratuitas e de código aberto da equipe
+[ArtCraft](https://getartcraft.com/), cada uma escrita do zero em Rust e cada uma capaz de
+funcionar sozinha.
 
-| | App | What it's for | Code | Learn more |
+| | App | Para que serve | Código | Saiba mais |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
-| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | **Motion graphics and visual effects · you are here** | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Page layout and publishing | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Edição de imagens: camadas, máscaras, texto e arquivos PSD de verdade | [GitHub](https://github.com/storytold/photocraft) | [Site](https://getartcraft.com/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Ilustração vetorial | [GitHub](https://github.com/storytold/vectorcraft) | [Site](https://getartcraft.com/apps/vectorcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Edição de vídeo, cor e som | [GitHub](https://github.com/storytold/filmcraft) | [Site](https://getartcraft.com/apps/filmcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Biblioteca de fotos e revelação de raw | [GitHub](https://github.com/storytold/lightcraft) | [Site](https://getartcraft.com/apps/lightcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Leitura, organização e proteção de PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Site](https://getartcraft.com/apps/pdfcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | **Motion graphics e efeitos visuais · você está aqui** | [GitHub](https://github.com/storytold/effectcraft) | [Site](https://getartcraft.com/apps/effectcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | Diagramação e publicação | [GitHub](https://github.com/storytold/designcraft) | [Site](https://getartcraft.com/apps/designcraft) |
 
-And [**ArtCraft**](https://getartcraft.com/) itself, our AI image and video studio for artists who want real control.
+E o próprio [**ArtCraft**](https://getartcraft.com/), nosso estúdio de imagem e vídeo com IA para artistas que querem controle de verdade.
 
 <br>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://discord.gg/artcraft"><img alt="Entre na comunidade ArtCraft no Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
-<h3 align="center">Come make things with us</h3>
+<h3 align="center">Venha criar com a gente</h3>
 
 <p align="center">
-  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
-  set type, and people still figuring out what they like to make. Share what you're working on,
-  ask for help, tell us what's broken, or tell us what you wish these tools could do.
-  Whatever your medium and however long you've been at it, you're welcome here.
+  Nosso Discord é onde artistas de todo tipo se encontram: gente que pinta, fotografa, desenha, edita filmes,
+  faz tipografia, e gente que ainda está descobrindo o que gosta de criar. Mostre o que você está fazendo,
+  peça ajuda, conte o que está quebrado ou o que você gostaria que essas ferramentas fizessem.
+  Qualquer que seja seu meio e há quanto tempo você está nisso, você é bem-vindo aqui.
 </p>
 
 <p align="center">
   <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
   <a href="https://getartcraft.com/">getartcraft.com</a> ·
-  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
+  <a href="https://getartcraft.com/apps">Os Crafting Apps</a> ·
   <a href="https://getartcraft.com/apps/effectcraft">EffectCraft</a>
 </p>
 
-## License and credits
+## Licença e créditos
 
-EffectCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the EffectCraft contributors. Required notices are in [NOTICE](NOTICE).
+O EffectCraft tem licença dupla [MIT](LICENSE-MIT) ou [Apache-2.0](LICENSE-APACHE), à sua escolha.
+Copyright (c) 2026 ArtCraft Team e colaboradores do EffectCraft. Os avisos obrigatórios estão em [NOTICE](NOTICE).
 
-Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
-with its author, source and license in [ATTRIBUTION.md](ATTRIBUTION.md).
+Fontes, ícones, imagens e outros recursos incluídos mantêm suas próprias licenças abertas; cada um está listado
+com autor, fonte e licença em [ATTRIBUTION.md](ATTRIBUTION.md).
 
-The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
-ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
-part of this repository and EffectCraft, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
-Forks and modified versions must remove them.
+O nome, o logotipo e as marcas ArtCraft em [`docs/brand/`](docs/brand/) são marcas registradas da
+ArtCraft Team e não estão cobertos por esta licença. Só podem ser usados sem modificação, e apenas como
+parte deste repositório e do EffectCraft, conforme [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
+Forks e versões modificadas devem removê-los.
 
-<sub>Adobe, Photoshop, Illustrator, Premiere Pro, Lightroom, Acrobat, After Effects and InDesign are trademarks or registered trademarks of Adobe Inc. in the United States and/or other countries. EffectCraft is an independent, open-source project and is not affiliated with, sponsored by or endorsed by Adobe Inc.; these names are used only to describe the workflows it is compatible with.</sub>
+<sub>Adobe, Photoshop, Illustrator, Premiere Pro, Lightroom, Acrobat, After Effects e InDesign são marcas comerciais ou registradas da Adobe Inc. nos Estados Unidos e/ou em outros países. O EffectCraft é um projeto independente e de código aberto, sem afiliação, patrocínio ou endosso da Adobe Inc.; esses nomes são usados só para descrever os fluxos de trabalho com que ele é compatível.</sub>
 
 <p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+  <sub>Feito pela equipe e pela comunidade <a href="https://getartcraft.com/">ArtCraft</a>.</sub>
 </p>
 
-## Star history
+## Histórico de estrelas
 
 [![Star History Chart](https://api.star-history.com/svg?repos=storytold/effectcraft&type=Date&legend=top-left)](https://www.star-history.com/?repos=storytold%2Feffectcraft&type=date&legend=top-left)
